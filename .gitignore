@@ -1,2 +1,5 @@
 main
 todos.txt
+include/*
+lib/*
+.clangd

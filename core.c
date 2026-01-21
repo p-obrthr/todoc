@@ -48,14 +48,14 @@ void switchStatus(Todo *todos, int sel_i) {
 }
 
 Todo *initList(const char *filename, int *c, int *cap) {
-  FILE *fptr = fopen(filename, "r");
-  if (!fptr) {
-    return NULL;
-  }
-
   Todo *todos = malloc((*cap) * sizeof(Todo));
   if (!todos) {
     return NULL;
+  }
+
+  FILE *fptr = fopen(filename, "r");
+  if (!fptr) {
+    return todos;
   }
 
   char *line = malloc(SIZE);
